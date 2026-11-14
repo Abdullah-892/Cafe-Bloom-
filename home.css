@@ -1,0 +1,1223 @@
+/* =========================================================
+   GLOBAL VARIABLES
+   ========================================================= */
+
+:root {
+    --coffee-dark: #2b1710;
+    --coffee-brown: #4a2e2b;
+    --coffee-accent: #c68b59;
+    --coffee-light: #fcf8f2;
+    --coffee-cream: #f5efe6;
+    --text-dark: #241812;
+    --text-muted: #777777;
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--coffee-cream);
+}
+
+
+/* =========================================================
+   HEADER / NAVIGATION
+   ========================================================= */
+
+.header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 10px 20px;
+    gap: 20px;
+}
+
+
+/* Logo */
+
+.nav-logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo img {
+    height: 60px;
+    width: auto;
+    display: block;
+    margin-top: 16px;
+    margin-left: 16px;
+}
+
+
+/* Navigation Links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 1;
+
+    padding: 15px 30px;
+    list-style: none;
+    gap: 120px;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border-radius: 30px;
+}
+
+.nav-links li {
+    flex-shrink: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #111;
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+
+/* Hover Line Effect */
+
+.hover-line {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.hover-line::after {
+    content: '';
+    position: absolute;
+
+    width: 100%;
+    height: 3px;
+
+    bottom: 0;
+    left: 0;
+
+    background-color: var(--coffee-accent);
+
+    transform: scaleX(0);
+    transform-origin: center;
+
+    transition: transform 0.3s ease-in-out;
+}
+
+.hover-line:hover::after {
+    transform: scaleX(1);
+}
+
+
+/* =========================================================
+   CART BUTTON — NAVBAR
+   ========================================================= */
+
+.cart-btn {
+    color: #4A2E2B;
+    border: 2px solid #4A2E2B;
+    margin-right: 20px;
+    position: relative;
+    padding: 10px 22px;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: transparent;
+    border-radius: 25px;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.cart-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #C68B59;
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease-in-out;
+}
+
+.cart-btn:hover::before {
+    transform: scaleY(1);
+}
+
+.cart-btn:hover {
+    color: #ffffff;
+}
+
+.cart-icon {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    transition: transform 0.3s ease;
+}
+
+.cart-btn:hover .cart-icon {
+    transform: scale(1.15);
+}
+
+
+/* =========================================================
+   MAIN BANNER
+   ========================================================= */
+
+.main-banner {
+    background-image: url('smoth.png');
+    background-size: cover;
+    background-position: 70% center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+
+.hero-section {
+    display: flex;
+    align-items: center;
+    padding: 0 80px;
+    position: relative;
+    height: calc(90vh - 80px);
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.content-container h1 {
+    font-family: 'Poppins', cursive;
+    font-size: 75px;
+    color: #2b1710;
+    margin-top: 180px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    font-weight: 800;
+    line-height: 1.08;
+}
+
+.content-container p {
+    font-size: 18px;
+    color: #4a2e2b;
+    max-width: 500px;
+    margin-top: 20px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1);
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   HERO ORDER BUTTON
+   ========================================================= */
+
+.customer-button {
+    position: relative;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 23px;
+    color: #4A2E2B;
+    border: 2px solid #4A2E2B;
+    background: transparent;
+    border-radius: 30px;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.customer-button::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #C68B59;
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease-in-out;
+}
+
+.customer-button:hover::before {
+    transform: scaleY(1);
+}
+
+.customer-button:hover {
+    color: #ffffff;
+    border-color: #C68B59;
+}
+
+.customer-button .arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.customer-button:hover .arrow {
+    transform: translateX(6px);
+}
+
+
+/* =========================================================
+   FEATURED DRINKS SECTION
+   ========================================================= */
+
+.featured-section {
+    background-color: var(--coffee-cream, #f9f5f0);
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.featured-header {
+    max-width: 650px;
+    margin: 0 auto 50px auto;
+}
+
+.featured-header .sub-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--coffee-accent, #c68b59);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.featured-header h2 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #222222;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.featured-header h2 .highlight {
+    color: #b83232;
+}
+
+.featured-header .description {
+    font-size: 16px;
+    color: #666666;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   DRINK CARDS
+   ========================================================= */
+
+.drinks-grid {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto 50px auto;
+    flex-wrap: wrap;
+}
+
+.drink-card {
+    flex: 1;
+    min-width: 260px;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.drink-card .img-box {
+    width: 100%;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.drink-card .img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.drink-card:hover .img-box img {
+    transform: translateY(-8px);
+}
+
+.drink-card h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 10px;
+}
+
+.drink-card p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+
+/* =========================================================
+   VIEW MENU BUTTON
+   ========================================================= */
+
+.btn-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.view-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #b83232;
+    border: 1.5px solid #b83232;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.view-menu-btn .arrow {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.view-menu-btn:hover {
+    background-color: #b83232;
+    color: #ffffff;
+}
+
+.view-menu-btn:hover .arrow {
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer-section {
+    background-color: #2b1710;
+    color: #f5efe6;
+    padding: 60px 40px 20px 40px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 40px auto;
+}
+
+.footer-col h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-family: 'Lobster', cursive;
+}
+
+.footer-col h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #c68b59;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-col p {
+    font-size: 14px;
+    color: #d1c7bc;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icons a:hover {
+    background-color: #c68b59;
+    transform: translateY(-3px);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #d1c7bc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+.highlight-time {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+    color: #a89f91;
+}
+
+
+/* =========================================================
+   LARGE LAPTOP / DESKTOP (max-width: 1200px)
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .header-nav {
+        padding: 10px 25px;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 70px;
+        padding: 15px 25px;
+    }
+
+    .hero-section {
+        padding: 0 60px;
+    }
+
+    .content-container h1 {
+        font-size: 68px;
+    }
+
+    .drinks-grid {
+        gap: 30px;
+        max-width: 1000px;
+    }
+
+    .footer-container {
+        max-width: 1050px;
+    }
+}
+
+
+/* =========================================================
+   TABLET / iPAD LANDSCAPE (max-width: 1024px)
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .header-nav {
+        padding: 10px 20px;
+        gap: 12px;
+    }
+
+    .nav-logo img {
+        height: 55px;
+        margin-left: 5px;
+    }
+
+    .nav-links {
+        gap: 100px;
+        padding: 13px 22px;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+      .cart-btn {
+        position: relative;
+        overflow: hidden; /* Yeh zaroori hai taake color button se bahar na nikle */
+        z-index: 1;
+        transition: color 0.4s ease-in-out;
+    }
+
+    /* 2. Background color jo neeche se upar jayega */
+    .cart-btn::before {
+        content: '';
+        position: absolute;
+        bottom: 0;       
+        left: 0;
+        width: 100%;
+        height: 0%;       
+        background-color: #C68B59; 
+        z-index: -1;
+        transition: height 0.4s ease-in-out; 
+    }
+
+    /* 3. Hover ya Tap karne par */
+    .cart-btn:hover::before,
+    .cart-btn:active::before {
+        height: 100%;     
+    }
+
+    .cart-btn:hover,
+    .cart-btn:active {
+        color: #ffffff !important; 
+        border-color: #C68B59;
+    }
+
+    .main-banner {
+        min-height: 100vh;
+        background-position: 65% center;
+    }
+
+    .hero-section {
+        padding: 0 50px;
+        height: calc(90vh - 75px);
+    }
+
+    .content-container h1 {
+        font-size: 58px;
+        line-height: 1.08;
+        margin-top: 120px;
+        color: var(--coffee-accent);
+    }
+
+    .content-container p {
+        max-width: 450px;
+        font-size: 16px;
+        color: var(--coffee-accent);
+    }
+
+    .featured-section {
+        padding: 70px 30px;
+    }
+
+    .featured-header h2 {
+        font-size: 38px;
+    }
+
+    .drinks-grid {
+        gap: 25px;
+    }
+
+    .drink-card {
+        min-width: 220px;
+    }
+
+    .drink-card .img-box {
+        height: 230px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+
+/* =========================================================
+   TABLET PORTRAIT / SMALL iPAD (max-width: 750px)
+   ========================================================= */
+
+@media (max-width: 750px) {
+    .header-nav {
+        width: 100%;
+        padding: 10px 14px;
+        gap: 8px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .nav-logo img {
+        height: 48px;
+        margin: 0;
+    }
+
+    .nav-links {
+        flex: 1;
+        min-width: 0;
+        gap: 80px;
+        padding: 10px 14px;
+        border-radius: 25px;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+      .cart-btn {
+        position: relative;
+        overflow: hidden; /* Yeh zaroori hai taake color button se bahar na nikle */
+        z-index: 1;
+        transition: color 0.4s ease-in-out;
+    }
+
+    /* 2. Background color jo neeche se upar jayega */
+    .cart-btn::before {
+        content: '';
+        position: absolute;
+        bottom: 0;       
+        left: 0;
+        width: 100%;
+        height: 0%;       
+        background-color: #C68B59; 
+        z-index: -1;
+        transition: height 0.4s ease-in-out; 
+    }
+
+    /* 3. Hover ya Tap karne par */
+    .cart-btn:hover::before,
+    .cart-btn:active::before {
+        height: 100%;     
+    }
+
+    .cart-btn:hover,
+    .cart-btn:active {
+        color: #ffffff !important; 
+        border-color: #C68B59;
+    }
+
+    .cart-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .main-banner {
+        min-height: 850px;
+        background-position: 65% center;
+    }
+
+    .hero-section {
+        height: calc(850px - 80px);
+        padding: 0 35px;
+        align-items: center;
+    }
+
+    .content-container {
+        width: 100%;
+        max-width: 620px;
+    }
+
+    .content-container h1 {
+        font-size: clamp(34px, 7vw, 52px);
+        line-height: 1.05;
+        margin-top: 50px;
+        color: var(--coffee-accent);
+    }
+
+    .content-container p {
+        max-width: 430px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--coffee-accent);
+        font-weight: bold;
+    }
+
+    .featured-section {
+        padding: 65px 25px;
+    }
+
+    .featured-header {
+        max-width: 600px;
+        margin-bottom: 40px;
+    }
+
+    .featured-header h2 {
+        font-size: 34px;
+    }
+
+    .featured-header .description {
+        font-size: 15px;
+    }
+
+    .drinks-grid {
+        gap: 35px 20px;
+    }
+
+    .drink-card {
+        flex: 0 1 calc(50% - 20px);
+        min-width: 240px;
+        max-width: 300px;
+    }
+
+    .drink-card .img-box {
+        height: 230px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 30px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE (max-width: 550px)
+   ========================================================= */
+
+@media (max-width: 550px) {
+    .header-nav {
+        width: 100%;
+        padding: 10px 10px;
+        flex-wrap: nowrap !important;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .nav-logo img {
+        height: 42px;
+        margin: 0;
+    }
+
+    .nav-links {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 50px;
+        padding: 8px 8px;
+        border-radius: 22px;
+        overflow: hidden;
+    }
+
+    .nav-links a {
+        font-size: clamp(10px, 2.8vw, 13px);
+    }
+
+    .cart-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+        margin: 0;
+        gap: 6px;
+    }
+
+    .main-banner {
+        min-height: 760px;
+        background-position: 68% center;
+    }
+
+    .hero-section {
+        height: calc(760px - 70px);
+        min-height: 600px;
+        padding: 0 22px;
+    }
+
+    .content-container h1 {
+        font-size: clamp(27px, 8.5vw, 40px);
+        line-height: 1.06;
+        color: var(--coffee-accent);
+        margin-top: 35px;
+    }
+
+    .content-container p {
+        font-size: 13px;
+        line-height: 1.55;
+        margin-top: 16px;
+        color: var(--coffee-accent);
+        font-weight: bold;
+    }
+
+      .cart-btn {
+        position: relative;
+        overflow: hidden; /* Yeh zaroori hai taake color button se bahar na nikle */
+        z-index: 1;
+        transition: color 0.4s ease-in-out;
+    }
+
+    /* 2. Background color jo neeche se upar jayega */
+    .cart-btn::before {
+        content: '';
+        position: absolute;
+        bottom: 0;       
+        left: 0;
+        width: 100%;
+        height: 0%;       
+        background-color: #C68B59; 
+        z-index: -1;
+        transition: height 0.4s ease-in-out; 
+    }
+
+    /* 3. Hover ya Tap karne par */
+    .cart-btn:hover::before,
+    .cart-btn:active::before {
+        height: 100%;     
+    }
+
+    .cart-btn:hover,
+    .cart-btn:active {
+        color: #ffffff !important; 
+        border-color: #C68B59;
+    }
+
+    .featured-section {
+        padding: 55px 18px;
+    }
+
+    .featured-header h2 {
+        font-size: clamp(27px, 7.5vw, 33px);
+    }
+    .view-menu-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 10px 24px;
+    z-index: 1;
+    transition: color 0.4s ease, border-color 0.4s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.view-menu-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #C68B59; /* .cart-btn wala exact accent color */
+    z-index: -1;
+    
+    /* .cart-btn ki tarha scaleY use kiya gaya hai */
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* Hover ya Touch par */
+.view-menu-btn:hover::before,
+.view-menu-btn:active::before {
+    transform: scaleY(1);
+}
+
+.view-menu-btn:hover,
+.view-menu-btn:active {
+    color: #ffffff !important;
+    border-color: #C68B59;
+}
+
+    .drinks-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 45px;
+        width: 100%;
+    }
+
+    .drink-card {
+        width: 100%;
+        max-width: 320px;
+        min-width: 0;
+        flex: none;
+    }
+
+    .drink-card .img-box {
+        height: 240px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 35px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE (max-width: 400px)
+   ========================================================= */
+
+@media (max-width: 400px) {
+    .header-nav {
+        padding: 8px 7px;
+        gap: 4px;
+    }
+
+    .nav-logo img {
+        height: 37px;
+    }
+
+    .nav-links {
+        gap: 20px;
+        padding: 7px 6px;
+    }
+
+    .nav-links a {
+        font-size: 20px;
+    }
+
+    .cart-btn {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    .main-banner {
+        min-height: 720px;
+    }
+
+    .hero-section {
+        min-height: 570px;
+        height: calc(720px - 65px);
+        padding: 0 18px;
+    }
+
+    .content-container h1 {
+        font-size: 29px;
+        margin-top: 30px;
+    }
+
+    .content-container p {
+        font-size: 12.5px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES (max-width: 400px)
+   ========================================================= */
+
+@media (max-width: 400px) {
+    .header-nav {
+        padding: 7px 5px;
+        gap: 3px;
+    }
+
+    .nav-logo img {
+        height: 34px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+@media (max-width: 400px) {
+    /* 1. Button container */
+    .cart-btn {
+        position: relative;
+        overflow: hidden; /* Yeh zaroori hai taake color button se bahar na nikle */
+        z-index: 1;
+        transition: color 0.4s ease-in-out;
+    }
+
+    /* 2. Background color jo neeche se upar jayega */
+    .cart-btn::before {
+        content: '';
+        position: absolute;
+        bottom: 0;       
+        left: 0;
+        width: 100%;
+        height: 0%;       
+        background-color: #C68B59; 
+        z-index: -1;
+        transition: height 0.4s ease-in-out; 
+    }
+
+    /* 3. Hover ya Tap karne par */
+    .cart-btn:hover::before,
+    .cart-btn:active::before {
+        height: 100%;     
+    }
+
+    .cart-btn:hover,
+    .cart-btn:active {
+        color: #ffffff !important; 
+        border-color: #C68B59;
+    }
+}
+    .main-banner {
+        min-height: 680px;
+    }
+
+    .hero-section {
+        min-height: 540px;
+        height: calc(680px - 60px);
+        padding: 0 15px;
+    }
+
+    .content-container h1 {
+        font-size: 26px;
+        margin-top: 25px;
+        color: var(--coffee-accent);
+    }
+
+    .content-container p {
+        color: var(--coffee-accent);
+        font-weight: bold;
+    }
+    
+    .customer-button {
+        padding: 12px 14px;
+        font-size: 11px;
+        font-weight: bolder;
+    }
+
+@media (max-width: 400px) {
+    /* 1. Card ke container ko lock rakhein taake doosre cards na hilein */
+    .drink-card {
+        display: block;
+    }
+
+    /* 2. Pehle se lage hue parent hover ko disable karein */
+    .drink-card:hover .img-box img {
+        transform: none;
+    }
+
+    /* 3. Sirf us specific image par transition lagayein */
+    .drink-card .img-box img {
+        transition: transform 0.3s ease-in-out;
+        display: inline-block;
+    }
+
+    /* 4. Jab sirf us aik image par touch ya hover ho, sirf wohi upar uthe */
+    .drink-card .img-box img:hover,
+    .drink-card .img-box img:active {
+        transform: translateY(-10px) !important;
+    }
+}
+.view-menu-btn {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.4s ease, border-color 0.4s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.view-menu-btn::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #C68B59; /* .cart-btn wala exact accent color */
+    z-index: -1;
+    
+    /* .cart-btn ki tarha scaleY use kiya gaya hai */
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* Hover ya Touch par */
+.view-menu-btn:hover::before,
+.view-menu-btn:active::before {
+    transform: scaleY(1);
+}
+
+.view-menu-btn:hover,
+.view-menu-btn:active {
+    color: #ffffff !important;
+    border-color: #C68B59;
+}
+}
+
+
+
+/* =========================================================
+   TOUCH DEVICES HOVER FIX
+   ========================================================= */
+
+@media (hover: none) {
+    /* .drink-card:hover .img-box img {
+        transform: none;
+    } */
+
+    .cart-btn:hover::before,
+    .cart-button:hover::before {
+        transform: scaleY(0);
+    }
+
+    .cart-btn:hover,
+    .cart-button:hover {
+        color: #4A2E2B;
+    }
+
+    .view-menu-btn:hover {
+        background-color: transparent;
+        color: #b83232;
+    }
+
+    .view-menu-btn:hover .arrow {
+        transform: none;
+    }
+
+    .social-icons a:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        transform: none;
+    }
+}

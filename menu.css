@@ -1,0 +1,1635 @@
+
+/* ==============================
+   GLOBAL STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --coffee-dark: #2b1710;
+    --coffee-brown: #4a2e2b;
+    --coffee-accent: #c68b59;
+    --coffee-light: #fcf8f2;
+    --coffee-cream: #f5efe6;
+    --text-dark: #241812;
+    --text-muted: #777777;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: var(--coffee-light);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+
+/* ==============================
+   HEADER / NAVIGATION
+============================== */
+
+.header-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    gap: 20px;
+}
+
+.nav-logo img {
+    height: 65px;
+    width: auto;
+    object-fit: contain;
+    margin-top: 5px;
+}
+
+.nav-links {
+   display: flex;
+  padding: 15px 30px;
+  list-style: none;
+  gap: 120px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--coffee-brown);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.hover-line {
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.hover-line::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: var(--coffee-accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.hover-line:hover::after {
+    transform: scaleX(1);
+}
+
+
+/* ==============================
+   CART BUTTON
+============================== */
+
+.cart-btn {
+  color: #4A2E2B;
+  border: 2px solid #4A2E2B;
+  margin-right: 20px;
+  position: relative;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  background-color: transparent;
+  border-radius: 25px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cart-btn::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #C68B59;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s ease-in-out;
+}
+
+.cart-btn:hover::before {
+  transform: scaleY(1);
+}
+
+.cart-btn:hover {
+  color: #ffffff;
+}
+
+.cart-icon {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.cart-btn:hover .cart-icon {
+  transform: scale(1.15);
+}
+
+/* ==============================
+   MENU MAIN SECTION
+============================== */
+
+.menu {
+    background: var(--coffee-light);
+    padding: 65px 30px 70px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+
+/* ==============================
+   MENU HEADING
+============================== */
+
+.menu-heading {
+    margin-bottom: 35px;
+}
+
+.menu-subtitle {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--coffee-accent);
+    margin-bottom: 12px;
+}
+
+.menu h1 {
+    font-family: "Lobster", cursive;
+    font-size: clamp(38px, 5vw, 52px);
+    font-weight: 400;
+    color: var(--coffee-brown);
+    margin-bottom: 12px;
+}
+
+.menu-heading p {
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   HIDE RADIO BUTTONS
+============================== */
+
+input[name="menu-filter"] {
+    display: none;
+}
+
+
+/* ==============================
+   CATEGORY BUTTONS
+============================== */
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    max-width: 1250px;
+    margin: 0 auto 40px;
+}
+
+.cat-btn {
+    display: inline-block;
+
+    background: var(--coffee-cream);
+    border: 1px solid #d4a373;
+
+    padding: 9px 19px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    color: #5c3a21;
+
+    transition: all 0.3s ease;
+}
+
+.cat-btn:hover {
+    background: var(--coffee-brown);
+    color: #ffffff;
+    border-color: var(--coffee-brown);
+}
+
+
+/* Active Category Button Highlight */
+.menu-wrapper:has(#all:checked) .category-buttons label[for="all"],
+.menu-wrapper:has(#signature:checked) .category-buttons label[for="signature"],
+.menu-wrapper:has(#handcrafted:checked) .category-buttons label[for="handcrafted"],
+.menu-wrapper:has(#chilled:checked) .category-buttons label[for="chilled"],
+.menu-wrapper:has(#frozen:checked) .category-buttons label[for="frozen"],
+.menu-wrapper:has(#fastfood:checked) .category-buttons label[for="fastfood"],
+.menu-wrapper:has(#desserts:checked) .category-buttons label[for="desserts"],
+.menu-wrapper:has(#cakes:checked) .category-buttons label[for="cakes"] {
+    background-color: #5c3a21;
+    color: #ffffff;
+}
+
+/* Category Filtering Logic */
+.menu-wrapper:has(#signature:checked) .menu-section .cards-container .menu-card:not(.signature-item),
+.menu-wrapper:has(#handcrafted:checked) .menu-section .cards-container .menu-card:not(.handcrafted-item),
+.menu-wrapper:has(#chilled:checked) .menu-section .cards-container .menu-card:not(.chilled-item),
+.menu-wrapper:has(#frozen:checked) .menu-section .cards-container .menu-card:not(.frozen-item),
+.menu-wrapper:has(#fastfood:checked) .menu-section .cards-container .menu-card:not(.fastfood-item),
+.menu-wrapper:has(#desserts:checked) .menu-section .cards-container .menu-card:not(.desserts-item),
+.menu-wrapper:has(#cakes:checked) .menu-section .cards-container .menu-card:not(.cakes-item) {
+    display: none;
+}
+
+.category-buttons {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.cat-btn {
+    padding: 10px 20px;
+    background-color: #f1ebd9;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+
+/* ==============================
+   MENU SECTION
+============================== */
+
+.menu-section {
+    padding: 30px 0 10px;
+    background: var(--coffee-light);
+}
+
+
+/* ==============================
+   CARDS GRID
+============================== */
+
+.cards-container {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 25px;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+
+/* ==============================
+   MENU CARD
+============================== */
+
+.menu-card {
+    background: #ffffff;
+
+    border: 1px solid #e0dbd1;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 360px;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+/* CARD HOVER */
+
+.menu-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ==============================
+   CARD TOP
+============================== */
+
+.card-top {
+    background: var(--coffee-cream);
+
+    padding: 18px 15px;
+
+    text-align: center;
+
+    min-height: 225px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid #e8e2d8;
+}
+
+
+/* CARD TITLE */
+
+.card-title-cursive {
+    font-family: "Lobster", cursive;
+
+    font-size: 23px;
+    font-weight: 400;
+
+    color: var(--coffee-brown);
+
+    line-height: 1.2;
+
+    min-height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* CARD IMAGE */
+
+.card-top img {
+    width: 100%;
+    height: 150px;
+
+    object-fit: contain;
+
+    transition: transform 0.4s ease;
+}
+
+.menu-card:hover .card-top img {
+    transform: scale(1.06);
+}
+
+
+/* ==============================
+   CARD BOTTOM
+============================== */
+
+.card-bottom {
+    padding: 18px;
+
+    background: #ffffff;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    gap: 10px;
+
+    flex-grow: 1;
+}
+
+.card-info {
+    min-width: 0;
+}
+
+.card-info h4 {
+    font-family: "Poppins", sans-serif;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #1a1a1a;
+margin-right: 20px;
+    margin-bottom: 5px;
+}
+
+.card-info p {
+    font-family: "Poppins", sans-serif;
+
+    font-size: 12px;
+
+    color: var(--text-muted);
+
+    line-height: 1.6;
+margin-right: 20px;
+    margin-bottom: 13px;
+}
+
+
+/* ==============================
+   ORDER LINK
+============================== */
+
+.order-link {
+    font-family: "Poppins", sans-serif;
+
+    font-size: 12px;
+
+    color: #a33333;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+.order-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ==============================
+   ARROW BUTTON
+============================== */
+
+.arrow-btn {
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid #d4a373;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #a33333;
+
+    font-size: 18px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.menu-card:hover .arrow-btn {
+    background: #a33333;
+    color: #ffffff;
+    border-color: #a33333;
+}
+
+
+/* Overlay */
+.cart-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: none;
+  z-index: 999;
+}
+.cart-overlay.active { display: block; }
+
+/* Cart Sidebar Box */
+.cart-sidebar {
+  position: fixed;
+  top: 0; right: -420px;
+  width: 400px; height: 100%;
+  background: #fdfbf7;
+  box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+  display: flex; flex-direction: column;
+  transition: right 0.35s ease-in-out;
+  z-index: 1000;
+  font-family: 'Poppins', sans-serif;
+}
+.cart-sidebar.active { right: 0; }
+
+/* Header Styling */
+.cart-header {
+  background: #c81010;
+  color: #ffffff;
+  padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.header-title { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.close-cart {
+  width: 28px; height: 28px; background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 20px;
+}
+
+/* Cart Main Content */
+.cart-body { padding: 20px; overflow-y: auto; flex: 1; }
+
+/* Item Card (Matching Image UI) */
+.cart-item-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f0e8dd;
+}
+.cart-item-left { display: flex; align-items: center; gap: 12px; }
+.cart-item-img { width: 55px; height: 55px; border-radius: 12px; object-fit: cover; }
+.cart-item-details h4 { font-size: 14px; color: #1a1a1a; margin-bottom: 4px; }
+.cart-item-details .price { color: #c81010; font-weight: 700; font-size: 14px; }
+
+/* Quantity Controls Box */
+.qty-box {
+  display: flex; align-items: center; gap: 12px;
+  background: #f7f3ed; padding: 6px 12px; border-radius: 20px;
+}
+.qty-btn {
+  background: transparent; border: none; font-size: 16px;
+  font-weight: bold; cursor: pointer; color: #c81010;
+}
+.delete-icon { cursor: pointer; color: #c81010; width: 16px; height: 16px; }
+
+/* Add More Items Button */
+.add-more-btn {
+  width: 100%; padding: 12px;
+  background: transparent; border: 1.5px dashed #c81010;
+  color: #c81010; border-radius: 12px; font-weight: 600;
+  margin-bottom: 20px; cursor: pointer; transition: 0.3s;
+}
+.add-more-btn:hover { background: #fff5f5; }
+
+/* Summary Card Box */
+.summary-box {
+  background: #ffffff; border-radius: 18px;
+  padding: 18px; margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid #f0e8dd;
+}
+.summary-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 14px; font-weight: 600; color: #333333; margin-bottom: 12px;
+}
+.summary-row .icon { margin-right: 6px; }
+.summary-divider { border: none; border-top: 1px dashed #e2d9cd; margin: 15px 0; }
+.grand-total-row { display: flex; justify-content: space-between; align-items: center; }
+.grand-total-row h4 { font-size: 16px; color: #1a1a1a; }
+.grand-total-row h3 { font-size: 20px; color: #c81010; font-weight: 800; }
+
+/* Checkout Red Pill Button */
+.checkout-btn {
+  width: 100%; padding: 14px; background: #c81010; color: #ffffff;
+  border: none; border-radius: 30px; font-size: 16px; font-weight: 700;
+  cursor: pointer; margin-bottom: 20px; transition: 0.3s ease;
+}
+.checkout-btn:hover { background: #a60c0c; }
+
+/* Delivery Time Footer */
+.delivery-info { text-align: left; font-size: 12px; color: #666666; line-height: 1.5; }
+.delivery-badge { margin-top: 6px; font-size: 13px; font-weight: 600; color: #1a1a1a; }
+.time-highlight {
+  background: #fde8e8; color: #c81010;
+  padding: 3px 8px; border-radius: 8px; font-weight: 700;
+}
+
+/* Footer Section Styling */
+.footer-section {
+  background-color: #2b1710; /* Rich Dark Coffee Brown */
+  color: #f5efe6; /* Cream Text Color */
+  padding: 60px 40px 20px 40px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+}
+
+/* Footer Columns */
+.footer-col h3 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-family: 'Lobster', cursive; /* Agar aapka logo font hai */
+}
+
+.footer-col h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #c68b59; /* Accent Gold/Brown */
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #d1c7bc;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Social Media Icons */
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icons a:hover {
+  background-color: #c68b59;
+  transform: translateY(-3px);
+}
+
+/* Footer Links List */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #d1c7bc;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  padding-left: 5px;
+}
+
+/* Timing Highlight */
+.highlight-time {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Footer Bottom Copyright Bar */
+.footer-bottom {
+  text-align: center;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: #a89f91;
+}
+
+/* Responsive Design for Mobile & Tablets */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .footer-section {
+    padding: 40px 20px 20px 20px;
+  }
+}
+
+/* =========================================================
+   CAFÉ BLOOM — MENU PAGE
+   PROFESSIONAL RESPONSIVE LAYER
+   Existing design preserved
+   Responsive behavior only
+   ========================================================= */
+
+
+/* =========================================================
+   LARGE LAPTOP
+   1200px
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+  
+
+    /* MENU */
+
+    .menu {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .category-buttons {
+        max-width: 1050px;
+    }
+
+    .cards-container {
+        max-width: 1100px;
+        gap: 22px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-container {
+        max-width: 1050px;
+    }
+}
+
+
+/* =========================================================
+   LAPTOP / iPAD LANDSCAPE
+   1024px
+   ========================================================= */
+
+@media (max-width: 1024px) {
+/* 
+    /* -------------------------
+       HEADER
+    ------------------------- */
+
+    .header-nav {
+        padding: 10px 25px;
+        gap: 15px;
+    }
+
+    .nav-logo img {
+        height: 58px;
+    }
+
+    .nav-links {
+      
+            display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 1;
+    padding: 15px 30px;
+    list-style: none;
+    gap: 120px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border-radius: 30px
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .cart-btn {
+        padding: 9px px;
+        font-size: 14px;
+    } */
+
+
+    /* -------------------------
+       MENU HEADER
+    ------------------------- */
+
+    .menu {
+        padding: 55px 25px 60px;
+    }
+
+    .menu h1 {
+        font-size: 48px;
+    }
+
+    .menu > p {
+        font-size: 14px;
+    }
+
+
+    /* -------------------------
+       CATEGORY BUTTONS
+    ------------------------- */
+
+    .category-buttons {
+        max-width: 900px;
+        gap: 10px;
+    }
+
+    .cat-btn {
+        padding: 9px 16px;
+        font-size: 12px;
+    }
+
+
+    /* -------------------------
+       MENU CARDS
+    ------------------------- */
+
+    .cards-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: 900px;
+        gap: 22px;
+        padding: 0 20px;
+    }
+
+    .menu-card {
+        min-height: 350px;
+    }
+
+    .card-top {
+        min-height: 220px;
+    }
+
+    .card-title-cursive {
+        font-size: 21px;
+    }
+
+    .card-top img {
+        height: 145px;
+    }
+
+    .card-bottom {
+        padding: 16px;
+    }
+
+
+    /* -------------------------
+       FOOTER
+    ------------------------- */
+
+    .footer-container {
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+
+/* =========================================================
+   TABLET / iPAD PORTRAIT
+   768px
+   ========================================================= */
+
+@media (max-width: 780px) {
+
+    /* -------------------------
+    ------------------------- */
+.header-nav {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding: 8px 12px;
+        gap: 75px;
+    }
+
+    .nav-logo {
+        width: auto;
+        flex: 0 1 auto;
+        min-width: 35px;
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-logo img {
+        height: clamp(36px, 8.5vw, 46px);
+        width: auto;
+        margin: 0;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: row;
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        justify-content: space-around;
+        align-items: center;
+        gap: clamp(6px, 2.5vw, 14px);
+        padding: 7px 12px;
+        border-radius: 22px;
+
+        /* Glassmorphism Effect */
+        background: rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-links li {
+        min-width: 0;
+    }
+
+    .nav-links a {
+        font-size: clamp(10px, 2.6vw, 14px);
+        font-weight: 500;
+        color: var(--coffee-brown);
+        white-space: nowrap;
+    }
+
+    .cart-btn {
+        flex: 0 0 auto;
+        padding: 10px 15px;
+        font-size: clamp(10px, 2.6vw, 13px);
+        margin-right: 0;
+        gap: 4px;
+        border-width: 1.5px;
+        white-space: nowrap;
+    }
+
+    .cart-icon {
+        width: clamp(13px, 3vw, 15px);
+        height: clamp(13px, 3vw, 15px);
+    }
+
+    /* -------------------------
+       MENU HEADER
+    ------------------------- */
+
+    .menu {
+        padding: 50px 20px 55px;
+        margin-top: 15px;
+    }
+
+    .menu h1 {
+        font-size: 43px;
+    }
+
+    .menu > p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+
+    /* -------------------------
+       CATEGORY BUTTONS
+    ------------------------- */
+
+    .category-buttons {
+        max-width: 680px;
+        gap: 9px;
+        margin-top: 25px;
+        margin-bottom: 30px;
+    }
+
+    .cat-btn {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+
+    /* -------------------------
+       MENU GRID
+    ------------------------- */
+
+    .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 680px;
+        padding: 0 20px;
+        gap: 20px;
+    }
+
+    .menu-card {
+        min-height: 350px;
+    }
+
+    .card-top {
+        min-height: 215px;
+        padding: 16px 12px;
+    }
+
+    .card-title-cursive {
+        font-size: 20px;
+        min-height: 52px;
+    }
+
+    .card-top img {
+        height: 140px;
+    }
+
+    .card-bottom {
+        padding: 15px;
+        gap: 7px;
+    }
+
+    .card-info h4 {
+        font-size: 14px;
+        margin-right: 5px;
+    }
+
+    .card-info p {
+        font-size: 11px;
+        margin-right: 5px;
+    }
+
+    .order-link {
+        font-size: 11px;
+    }
+
+
+    /* -------------------------
+       CART SIDEBAR
+    ------------------------- */
+
+    .cart-sidebar {
+        width: min(400px, 85vw);
+    }
+
+    .cart-body {
+        padding: 18px;
+    }
+
+
+    /* -------------------------
+       FOOTER
+    ------------------------- */
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-section {
+        padding: 50px 30px 20px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   550px
+   ========================================================= */
+
+
+
+    @media (max-width: 500px) {
+    /* 1. Header ko zabardasti aik line mein rakhna aur flex-wrap rokna */
+    .header-nav {
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 4px 6px !important;
+        gap: 3px !important;
+        width: 100% !important;
+    }
+
+    /* 2. Logo image screen ke sath khud-ba-khud choti ho gi (Never hide) */
+    .nav-logo {
+        flex: 0 1 auto !important;
+        min-width: 28px !important;
+    }
+
+    .nav-logo img {
+        height: clamp(26px, 8vw, 34px) !important; /* Screen choti hone par height khud kam hogi */
+        width: auto !important;
+        margin: 0 !important;
+    }
+
+    /* 3. Nav Links fluid ban gaye hain - screen ke hisaاب se adjust honge */
+    .nav-links {
+     display: flex !important;
+        flex-direction: row !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        justify-content: space-around !important;
+        gap: clamp(2px, 2vw, 6px) !important;
+        padding: 4px 8px !important;
+        border-radius: 20px !important;
+
+        /* Yeh raha aapka glassmorphism effect jo choti screen par bhi chalega */
+        background: rgba(255, 255, 255, 0.25) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2) !important;
+    
+    }
+
+    .nav-links li {
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .nav-links a {
+        font-size: clamp(8px, 2.8vw, 10px) !important; /* Font size screen ke sath fluidly chota hoga */
+        white-space: nowrap !important;
+    }
+
+    /* 4. Cart Button kabhi hide nahi hoga, khud ko screen ke mutabiq shrink kar lega */
+    .cart-btn {
+        flex: 0 0 auto !important;
+        padding: 4px 6px !important;
+        font-size: clamp(8px, 2.8vw, 10px) !important;
+        margin-right: 0 !important;
+        gap: 2px !important;
+        border-width: 1px !important;
+        border: 2px solid #4A2E2B !important;
+        white-space: nowrap !important;
+    }
+
+    .cart-icon {
+        width: clamp(10px, 3vw, 13px) !important;
+        height: clamp(10px, 3vw, 13px) !important;
+        }
+    
+
+    /* -------------------------
+       MENU HEADER
+    ------------------------- */
+
+    .menu {
+        padding: 45px 15px 50px;
+        margin-top: 10px;
+    }
+
+    .menu h1 {
+        font-size: clamp(36px, 11vw, 44px);
+        margin-bottom: 10px;
+    }
+
+    .menu > p {
+        font-size: 13px;
+        line-height: 1.6;
+        padding: 0 5px;
+    }
+
+
+    /* -------------------------
+       CATEGORY BUTTONS
+    ------------------------- */
+
+    .category-buttons {
+        width: 100%;
+        max-width: 100%;
+        justify-content: flex-start;
+
+        gap: 8px;
+
+        margin-top: 25px;
+        margin-bottom: 25px;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        flex-wrap: nowrap;
+
+        padding: 4px 2px 10px;
+
+        -webkit-overflow-scrolling: touch;
+
+        scrollbar-width: none;
+    }
+
+    .category-buttons::-webkit-scrollbar {
+        display: none;
+    }
+
+    .cat-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+
+        padding: 9px 15px;
+
+        font-size: 12px;
+
+        border-radius: 22px;
+    }
+
+
+    /* -------------------------
+       MENU SECTION
+    ------------------------- */
+
+    .menu-section {
+        padding: 20px 0 10px;
+    }
+
+
+    /* -------------------------
+       MENU CARDS
+    ------------------------- */
+
+    .cards-container {
+        grid-template-columns: 1fr;
+
+        width: 100%;
+        max-width: 380px;
+
+        padding: 0 18px;
+
+        gap: 22px;
+
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .menu-card {
+        width: 100%;
+        min-height: 0;
+        border-radius: 15px;
+    }
+
+    .card-top {
+        min-height: 230px;
+        padding: 18px 15px;
+    }
+
+    .card-title-cursive {
+        font-size: 22px;
+        min-height: 58px;
+    }
+
+    .card-top img {
+        width: 100%;
+        height: 155px;
+    }
+
+    .card-bottom {
+        padding: 17px;
+        align-items: flex-end;
+    }
+
+    .card-info h4 {
+        font-size: 14px;
+        margin-right: 0;
+    }
+
+    .card-info p {
+        font-size: 11px;
+        margin-right: 0;
+    }
+
+    .order-link {
+        font-size: 11px;
+    }
+
+
+    /* -------------------------
+       CART SIDEBAR
+    ------------------------- */
+
+    .cart-sidebar {
+        width: 100%;
+        max-width: 100%;
+        right: -100%;
+    }
+
+    .cart-sidebar.active {
+        right: 0;
+    }
+
+    .cart-header {
+        padding: 15px 18px;
+    }
+
+    .header-title {
+        font-size: 16px;
+    }
+
+    .cart-body {
+        padding: 15px;
+    }
+
+    .cart-item-card {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .cart-item-left {
+        gap: 9px;
+        min-width: 0;
+    }
+
+    .cart-item-img {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+    }
+
+    .cart-item-details {
+        min-width: 0;
+    }
+
+    .cart-item-details h4 {
+        font-size: 13px;
+    }
+
+    .cart-item-details .price {
+        font-size: 13px;
+    }
+
+    .qty-box {
+        gap: 8px;
+        padding: 5px 9px;
+        flex-shrink: 0;
+    }
+
+    .qty-btn {
+        font-size: 15px;
+    }
+
+    .summary-box {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    .summary-row {
+        font-size: 13px;
+    }
+
+    .grand-total-row h4 {
+        font-size: 15px;
+    }
+
+    .grand-total-row h3 {
+        font-size: 18px;
+    }
+
+    .checkout-btn {
+        padding: 13px;
+        font-size: 15px;
+    }
+
+    .delivery-info {
+        font-size: 11px;
+    }
+
+    .delivery-badge {
+        font-size: 12px;
+    }
+
+
+    /* -------------------------
+       FOOTER
+    ------------------------- */
+
+    .footer-section {
+        padding: 42px 20px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .footer-col h3 {
+        font-size: 24px;
+    }
+
+    .footer-col h4 {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+    .footer-col p {
+        font-size: 13px;
+    }
+
+    .social-icons {
+        margin-top: 15px;
+    }
+
+    .footer-bottom {
+        padding-top: 20px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    }
+
+/* =========================================================
+   SMALL MOBILE
+   400px
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    /* HEADER */
+
+@media (max-width: 400px) {
+    /* 1. Header ko zabardasti aik line mein rakhna aur flex-wrap rokna */
+    .header-nav {
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 15px 6px !important;
+        gap: 3px !important;
+        width: 100% !important;
+    }
+
+    /* 2. Logo image screen ke sath khud-ba-khud choti ho gi (Never hide) */
+    .nav-logo {
+        flex: 0 1 auto !important;
+        min-width: 28px !important;
+    }
+
+    .nav-logo img {
+        height: clamp(26px, 8vw, 34px) !important; /* Screen choti hone par height khud kam hogi */
+        width: auto !important;
+        margin: 0 !important;
+    }
+
+    /* 3. Nav Links fluid ban gaye hain - screen ke hisaاب se adjust honge */
+    .nav-links {
+     display: flex !important;
+        flex-direction: row !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        justify-content: space-around !important;
+        gap: clamp(2px, 2vw, 6px) !important;
+        padding: 4px 8px !important;
+        border-radius: 20px !important;
+
+        /* Yeh raha aapka glassmorphism effect jo choti screen par bhi chalega */
+        background: rgba(255, 255, 255, 0.25) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2) !important;
+    
+    }
+
+    .nav-links li {
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .nav-links a {
+        font-size: clamp(8px, 2.8vw, 10px) !important; /* Font size screen ke sath fluidly chota hoga */
+        white-space: nowrap !important;
+    }
+
+    /* 4. Cart Button kabhi hide nahi hoga, khud ko screen ke mutabiq shrink kar lega */
+    .cart-btn {
+        flex: 0 0 auto !important;
+        padding: 4px 6px !important;
+        font-size: clamp(8px, 2.8vw, 10px) !important;
+        margin-right: 0 !important;
+        gap: 2px !important;
+        border-width: 1px !important;
+        border: 2px solid #4A2E2B !important;
+        white-space: nowrap !important;
+    }
+
+    .cart-icon {
+        width: clamp(10px, 3vw, 13px) !important;
+        height: clamp(10px, 3vw, 13px) !important;
+    }
+
+
+}
+
+    /* MENU */
+
+    .menu {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .menu h1 {
+        font-size: 35px;
+    }
+
+    .menu > p {
+        font-size: 12px;
+    }
+
+
+    /* CARDS */
+
+    .cards-container {
+        padding-left: 14px;
+        padding-right: 14px;
+        gap: 18px;
+    }
+
+    .card-top {
+        min-height: 215px;
+    }
+
+    .card-title-cursive {
+        font-size: 20px;
+    }
+
+    .card-top img {
+        height: 145px;
+    }
+
+    .card-bottom {
+        padding: 14px;
+    }
+
+    .card-info h4 {
+        font-size: 13px;
+    }
+
+    .card-info p {
+        font-size: 10px;
+    }
+
+    .order-link {
+        font-size: 10px;
+    }
+
+
+    /* CART */
+
+    .cart-body {
+        padding: 12px;
+    }
+
+    .cart-item-card {
+        padding: 10px;
+    }
+
+    .cart-item-img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .qty-box {
+        gap: 6px;
+        padding: 5px 7px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .footer-col p,
+    .footer-links a {
+        font-size: 12px;
+    }
+}
+
+
+/* 
+/* =========================================================
+   SAFETY — PREVENT UNEXPECTED HORIZONTAL OVERFLOW
+   ========================================================= */
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}

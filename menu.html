@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coffee Shop Website - Menu</title>
+    <link rel="stylesheet" href="menu.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header>
+        <div class="header-nav">
+          <div class="nav-logo">
+            <img src="logo.png" alt="Logo" />
+          </div>
+          <ul class="nav-links">
+            <li><a href="home.html" class="hover-line">Home</a></li>
+            <li><a href="menu.html" class="hover-line">Menu</a></li>
+            <li><a href="about.html" class="hover-line">About</a></li>
+            <li><a href="contact.html" class="hover-line">Contact</a></li>
+          </ul>
+          <button class="cart-btn" id="openCartBtn">Cart
+            <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+    <section class="menu-wrapper">
+      <div class="menu">
+        <h1>Our Menu</h1>
+        <p>Handcraft Drinks And Delicious Foods Make Your Day</p>
+
+        <!-- Hidden Radio Buttons (Chilled wala bhi add kar diya hai) -->
+        <input type="radio" id="all" name="menu-filter" checked hidden>
+        <input type="radio" id="signature" name="menu-filter" hidden>
+        <input type="radio" id="handcrafted" name="menu-filter" hidden>
+        <input type="radio" id="chilled" name="menu-filter" hidden>
+        <input type="radio" id="frozen" name="menu-filter" hidden>
+        <input type="radio" id="fastfood" name="menu-filter" hidden>
+        <input type="radio" id="desserts" name="menu-filter" hidden>
+        <input type="radio" id="cakes" name="menu-filter" hidden>
+
+        <!-- Horizontal Category Buttons Line -->
+        <div class="category-buttons">
+            <label for="all" class="cat-btn">All Items</label>
+            <label for="signature" class="cat-btn">Signatures</label>
+            <label for="handcrafted" class="cat-btn">Hot Handcrafted</label>
+            <label for="chilled" class="cat-btn">Chilled Favourites</label>
+            <label for="frozen" class="cat-btn">Frozen Yogurt, Parfaits & Shakes</label>
+            <label for="fastfood" class="cat-btn">Sandwiches, Wraps & Burgers</label>
+            <label for="desserts" class="cat-btn">Desserts</label>
+            <label for="cakes" class="cat-btn">Cakes</label>
+        </div>
+      </div>
+
+      <section class="menu-section">
+        <div class="cards-container">
+            
+            <!-- Card 1 (Signature) -->
+            <div class="menu-card signature-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Signature Lattes <br> (Hot)</h3>
+                    <img src="coffee1.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Our Favourites</h4>
+                        <p>Hot Handcrafted</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>8.99$</span></div>
+                </div>
+            </div>
+
+            <!-- Card 2 (Hot Handcrafted) -->
+            <div class="menu-card handcrafted-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Chai</h3>
+                    <img src="coffee2.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Tea Lattes</h4>
+                        <p>Hot Handcrafted</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>5.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card handcrafted-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Signature Hot Chocolates</h3>
+                    <img src="coffee3.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Hot Chocolate</h4>
+                        <p>Hot Handcrafted</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>12.99$</span></div>
+                </div>
+            </div>
+
+            <!-- Card 5 (Frozen) -->
+            <div class="menu-card frozen-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Frozen Hot Chocolate</h3>
+                    <img src="coffee8.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Frozen Chocolate</h4>
+                        <p>Chilled Favourites</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>12.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card handcrafted-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Espresso</h3>
+                    <img src="cup1.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Espressos</h4>
+                        <p>Hot Handcrafted</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>14.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card signature-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Specialty Coffee</h3>
+                    <img src="cup2.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Sustainable Coffee</h4>
+                        <p>Signatures</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>9.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card signature-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Artisan Infused <br> Tea</h3>
+                    <img src="cup3.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>ORGANIC TEAS</h4>
+                        <p>Signatures</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>8.99$</span></div>
+                </div>
+            </div>
+
+         <!-- Card 1 -->
+    <div class="menu-card chilled-item">
+        <div class="card-top">
+            <h3 class="card-title-cursive">Shakes</h3>
+            <img src="drink1.png" alt="Tea Cup">
+        </div>
+        <div class="card-bottom">
+            <div class="card-info">
+                <h4>Chocolate Shakes</h4>
+                <p>Chilled Favourites</p>
+                <a href="#" class="order-link">View on order menu</a>
+            </div>
+            <div class="price-btn"><span>12.99$</span></div>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="menu-card chilled-item">
+        <div class="card-top">
+            <h3 class="card-title-cursive">Shakes</h3>
+            <img src="drink2.png" alt="Tea Cup">
+        </div>
+        <div class="card-bottom">
+            <div class="card-info">
+                <h4>Chocolate Shakes</h4>
+                <p>Chilled Favourites</p>
+                <a href="#" class="order-link">View on order menu</a>
+            </div>
+            <div class="price-btn"><span>12.99$</span></div>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="menu-card chilled-item">
+        <div class="card-top">
+            <h3 class="card-title-cursive">Shakes</h3>
+            <img src="drink3.png" alt="Tea Cup">
+        </div>
+        <div class="card-bottom">
+            <div class="card-info">
+                <h4>Chocolate Shakes</h4>
+                <p>Chilled Favourites</p>
+                <a href="#" class="order-link">View on order menu</a>
+            </div>
+            <div class="price-btn"><span>12.99$</span></div>
+        </div>
+    </div>
+            <div class="menu-card frozen-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Shakes</h3>
+                    <img src="coffee6.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Chocolate Shakes</h4>
+                        <p>Frozen Yogurt , Parfaits & Shakes</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>16.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card frozen-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Strawberry Shakes</h3>
+                    <img src="coffee5.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Strawberry Shakes</h4>
+                        <p>Frozen Yogurt , Parfaits & Shakes</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>16.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card frozen-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Cookies & Cream <br> Parfait</h3>
+                    <img src="coffee9.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Cookies & Cream Parfaits</h4>
+                        <p>Frozen Yogurt , Parfaits & Shakes</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>16.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card frozen-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Parfaits</h3>
+                    <img src="coffee7.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Parfaits</h4>
+                        <p>Frozen Yogurt , Parfaits & Shakes</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>16.99$</span></div>
+                </div>
+            </div>
+
+            <!-- Cakes -->
+            <div class="menu-card cakes-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Lotus Cake slice</h3>
+                    <img src="cake1.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Lotus Cake</h4>
+                        <p>Cakes</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>19.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card cakes-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Three Milk Cake</h3>
+                    <img src="cake2.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Three Milk Cake</h4>
+                        <p>Cakes</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>24.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card cakes-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Choc Fudge Cake</h3>
+                    <img src="cake3.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Devil Fudge Cake</h4>
+                        <p>Cakes</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>19.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card cakes-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Ferrero Rocher Mini cake</h3>
+                    <img src="cake4.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Ferrero Rocher</h4>
+                        <p>Cakes</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>14.99$</span></div>
+                </div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="menu-card desserts-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Special Brownie</h3>
+                    <img src="dessert1.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Brownie</h4>
+                        <p>Desserts</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>8.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card desserts-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Lotus Sundae</h3>
+                    <img src="dessert2.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Lotus Sundae</h4>
+                        <p>Desserts</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>8.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card desserts-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Chocolate Tart</h3>
+                    <img src="dessert3.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Chocolate Tart</h4>
+                        <p>Desserts</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>6.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card desserts-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Lemon Tart</h3>
+                    <img src="dessert4.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Lemon Tart</h4>
+                        <p>Desserts</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>6.99$</span></div>
+                </div>
+            </div>
+
+            <!-- Fast Food / Sandwiches & Burgers -->
+            <div class="menu-card fastfood-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">The Club</h3>
+                    <img src="fastfood1.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Club Sandwich</h4>
+                        <p>Sandwiches , Wraps & Burgers</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>12.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card fastfood-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Signature Burger</h3>
+                    <img src="fastfood2.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Signature Burger</h4>
+                        <p>Sandwiches , Wraps & Burgers</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>12.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card fastfood-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Caesar Wrap</h3>
+                    <img src="fastfood3.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Caesar Wraps</h4>
+                        <p>Sandwiches , Wraps & Burgers</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>12.99$</span></div>
+                </div>
+            </div>
+
+            <div class="menu-card fastfood-item">
+                <div class="card-top">
+                    <h3 class="card-title-cursive">Pesto Grilled Sandwich</h3>
+                    <img src="fastfood4.png" alt="Tea Cup">
+                </div>
+                <div class="card-bottom">
+                    <div class="card-info">
+                        <h4>Pesto Grilled Sandwich</h4>
+                        <p>Sandwiches , Wraps & Burgers</p>
+                        <a href="#" class="order-link">View on order menu</a>
+                    </div>
+                    <div class="price-btn"><span>14.99$</span></div>
+                </div>
+            </div>
+
+        </div>
+      </section>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+  <!-- Top Red Header -->
+  <div class="cart-header">
+    <div class="header-title">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <h3>Your Cart</h3>
+    </div>
+    <span class="close-cart" id="closeCart">&times;</span>
+  </div>
+
+  <div class="cart-body">
+    <!-- Dynamic Cart Items Container -->
+    <div class="cart-items" id="cartItems">
+      <!-- JavaScript will render item cards here -->
+    </div>
+
+    <!-- Add More Items Button -->
+    <button class="add-more-btn" id="addMoreBtn">+ Add more items</button>
+
+    <!-- Price Calculation Summary Box -->
+    <div class="summary-box">
+      <div class="summary-row">
+        <span><i class="icon">🧮</i> Total</span>
+        <span id="subTotal">Rs. 0</span>
+      </div>
+      <div class="summary-row">
+        <span><i class="icon">💲</i> Tax (16%)</span>
+        <span id="taxAmount">Rs. 0</span>
+      </div>
+      <div class="summary-row">
+        <span><i class="icon">🚚</i> Delivery Fee</span>
+        <span id="deliveryFee">Rs. 150</span>
+      </div>
+
+      <hr class="summary-divider" />
+
+      <div class="grand-total-row">
+        <h4>Grand Total</h4>
+        <h3 id="grandTotal">Rs. 0</h3>
+      </div>
+    </div>
+
+    <!-- Checkout Action Button -->
+    <button class="checkout-btn">Checkout &rarr;</button>
+
+    <!-- Delivery Time Info Footer -->
+    <div class="delivery-info">
+      <p>Your order will be delivered approximately in 45 minutes on</p>
+      <div class="delivery-badge">
+        <span id="deliveryDate">November 7th, 2026</span> at <span class="time-highlight" id="deliveryTime">04:03 PM</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    </section>
+    <!-- Footer Section -->
+<footer class="footer-section">
+  <div class="footer-container">
+    
+    <!-- Column 1: Brand / Bio -->
+    <div class="footer-col brand-col">
+      <h3>Café Bloom</h3>
+      <p>A warm, unhurried space built for good coffee, honest conversation, and the kind of quiet that's hard to find anywhere else in the city.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook">🌐</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+      </div>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Opening Hours -->
+    <div class="footer-col">
+      <h4>Opening Hours</h4>
+      <p>Monday – Sunday</p>
+      <p class="highlight-time">8:00 AM – 11:00 PM</p>
+    </div>
+
+    <!-- Column 4: Contact Info -->
+    <div class="footer-col">
+      <h4>Get in Touch</h4>
+      <p>📍 Gulberg III, Lahore, Pakistan</p>
+      <p>📞 +92 300 1234567</p>
+      <p>✉️ hello@cafebloom.com</p>
+    </div>
+
+  </div>
+
+  <!-- Footer Bottom Bar -->
+  <div class="footer-bottom">
+    <p>&copy; 2026 Café Bloom. All rights reserved.</p>
+  </div>
+</footer>
+<script src="menu.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1185 @@
+
+:root {
+    --coffee-dark: #2b1710;
+    --coffee-brown: #4a2e2b;
+    --coffee-accent: #c68b59;
+    --coffee-light: #fcf8f2;
+    --coffee-cream: #f5efe6;
+    --text-dark: #241812;
+    --text-muted: #777777;
+} 
+
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Header Styling */
+.nav-logo img {
+  height: 60px;
+  margin-top: 16px;
+  margin-left: 16px;
+}
+
+.header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.nav-links {
+  display: flex;
+  padding: 15px 30px;
+  list-style: none;
+  gap: 120px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #111;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Hover Line Effect */
+.hover-line {
+  position: relative;        
+  padding-bottom: 5px;      
+}
+
+.hover-line::after {
+  content: '';
+  position: absolute;
+  width: 100%;              
+  height: 3px;             
+  bottom: 0;
+  left: 0;
+  background-color:var(--coffee-accent) ; 
+  transform: scaleX(0);      
+  transform-origin: center;  
+  transition: transform 0.3s ease-in-out; 
+}
+
+.hover-line:hover::after {
+  transform: scaleX(1);     
+}
+
+.cart-btn {
+  color: #4A2E2B;
+  border: 2px solid #4A2E2B;
+  margin-right: 20px;
+  position: relative;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  background-color: transparent;
+  border-radius: 25px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cart-btn::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #C68B59;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.4s ease-in-out;
+}
+
+.cart-btn:hover::before {
+  transform: scaleY(1);
+}
+
+.cart-btn:hover {
+  color: #ffffff;
+}
+
+.cart-icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.cart-btn:hover .cart-icon {
+  transform: scale(1.15);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff8ef;
+}
+
+.about-section {
+  width: 100%;
+  min-height: 650px;
+  padding: 70px 6%;
+  display: flex;
+  align-items: center;
+  gap: 65px;
+  overflow: hidden;
+}
+
+/* Image Section */
+
+.about-image {
+  width: 48%;
+  height: 530px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 48% 48% 20px 20px;
+  border: 5px solid #e8c59f;
+  box-shadow: 0 15px 40px rgba(75, 37, 15, 0.15);
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about-image:hover img {
+  transform: scale(1.04);
+}
+
+/* Content Section */
+
+.about-content {
+  flex: 1;
+  color: #42200e;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 25px;
+  background: #f3dfc9;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.coffee-icon {
+  font-size: 19px;
+}
+
+.about-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 5vw, 76px);
+  line-height: 1.1;
+  margin-bottom: 15px;
+}
+
+.about-content h1 span {
+  color: #a65b22;
+}
+
+.about-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  /* font-style: italic; */
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.title-line {
+  width: 100px;
+  height: 3px;
+  background: #a65b22;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.about-description {
+  color: #665345;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+/* Feature Cards */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid #f0ddc8;
+  border-radius: 20px;
+  padding: 20px 10px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(9px);
+  background: #f6e4d0;
+  box-shadow: 0 10px 25px rgba(75, 37, 15, 0.08);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  background: #f2d5b1;
+  border-radius: 50%;
+  font-size: 27px;
+}
+
+.feature-card h4 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Button */
+
+.story-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 16px 30px;
+  background: #51260f;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.story-btn:hover {
+  background: #a65b22;
+  transform: translateY(-3px);
+}
+
+.story-btn span {
+  font-size: 22px;
+}
+
+/* About / Feature Split Section */
+.about-feature-section {
+  background-color: var(--coffee-cream, #f5efe6);
+  padding: 80px 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  width: 100%;
+  gap: 60px;
+}
+
+/* Left Content Box Styling */
+.about-content-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-sub-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #b83232; 
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.about-content-box h2 {
+  font-size: 42px;
+  font-weight: 800;
+  color: #1a1a1a;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  font-family: "Poppins", sans-serif;
+}
+
+.about-description {
+  font-size: 16px;
+  color: #555555;
+  line-height: 1.6;
+  margin-bottom: 30px;
+  max-width: 480px;
+}
+
+/* Explore Button Styling */
+.explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #b83232;
+  color: #ffffff;
+  padding: 14px 28px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(184, 50, 50, 0.3);
+}
+
+.explore-btn .arrow {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.explore-btn:hover {
+  background-color: #9a2828;
+}
+
+.explore-btn:hover .arrow {
+  transform: translateX(5px);
+}
+
+.about-image-box {
+  width: 48%;
+  height: 530px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 48% 48% 20px 20px;
+  border: 5px solid #e8c59f;
+  box-shadow: 0 15px 40px rgba(75, 37, 15, 0.15);
+}
+
+.about-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about-image-box:hover img {
+  transform: scale(1.04);
+}
+/* Mobile/Tablet Responsiveness */
+@media (max-width: 900px) {
+  .about-container {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 40px;
+  }
+  
+  .about-content-box {
+    align-items: center;
+  }
+  
+  .about-content-box h2 {
+    font-size: 32px;
+  }
+
+  .about-image-box {
+    width: 100%;
+    height: 350px;
+  }
+}
+
+/* Footer Section Styling */
+.footer-section {
+  background-color: #2b1710; /* Rich Dark Coffee Brown */
+  color: #f5efe6; /* Cream Text Color */
+  padding: 60px 40px 20px 40px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+}
+
+/* Footer Columns */
+.footer-col h3 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-family: 'Lobster', cursive; /* Agar aapka logo font hai */
+}
+
+.footer-col h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #c68b59; /* Accent Gold/Brown */
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-col p {
+  font-size: 14px;
+  color: #d1c7bc;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Social Media Icons */
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.social-icons a:hover {
+  background-color: #c68b59;
+  transform: translateY(-3px);
+}
+
+/* Footer Links List */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #d1c7bc;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  padding-left: 5px;
+}
+
+/* Timing Highlight */
+.highlight-time {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* Footer Bottom Copyright Bar */
+.footer-bottom {
+  text-align: center;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: #a89f91;
+}
+
+/* Responsive Design for Mobile & Tablets */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .footer-section {
+    padding: 40px 20px 20px 20px;
+  }
+}
+
+/* =========================================================
+   PROFESSIONAL RESPONSIVE LAYER
+   About Page — Design Preserved
+   ========================================================= */
+
+/* Global responsive protection */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+/* =========================================================
+   LARGE LAPTOP / DESKTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+  .header-nav {
+    padding: 10px 18px;
+  }
+
+  .nav-links {
+    gap: 150px;
+    padding: 14px 26px;
+  }
+
+  .cart-btn {
+    margin-right: 10px;
+  }
+
+  .about-section {
+    gap: 45px;
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .about-image {
+    width: 46%;
+    height: 500px;
+  }
+
+  .about-content h1 {
+    font-size: clamp(42px, 5vw, 68px);
+  }
+
+  .about-container {
+    gap: 45px;
+  }
+
+  .about-image-box {
+    height: 500px;
+  }
+
+  .footer-container {
+    gap: 30px;
+  }
+}
+
+
+/* =========================================================
+   LAPTOP / SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+  .header-nav {
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 100px;
+    padding: 13px 22px;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+  }
+
+  .nav-logo img {
+    height: 55px;
+    margin-left: 5px;
+  }
+
+  .cart-btn {
+    padding: 9px 18px;
+    font-size: 14px;
+  }
+
+
+  /* Main About Section */
+
+  .about-section {
+    min-height: auto;
+    padding: 60px 5%;
+    gap: 40px;
+  }
+
+  .about-image {
+    width: 45%;
+    height: 450px;
+  }
+
+  .about-content h1 {
+    font-size: clamp(40px, 5vw, 58px);
+  }
+
+  .about-content h3 {
+    font-size: 20px;
+  }
+
+  .about-description {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .features {
+    gap: 10px;
+  }
+
+  .feature-card {
+    padding: 18px 8px;
+  }
+
+  .feature-icon {
+    width: 54px;
+    height: 54px;
+    font-size: 24px;
+  }
+
+
+  /* Second About Section */
+
+  .about-feature-section {
+    padding: 70px 40px;
+  }
+
+  .about-container {
+    gap: 40px;
+  }
+
+  .about-content-box h2 {
+    font-size: 38px;
+  }
+
+  .about-image-box {
+    width: 46%;
+    height: 450px;
+  }
+
+
+  /* Footer */
+
+  .footer-container {
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 25px;
+  }
+}
+
+
+/* =========================================================
+   TABLET / iPAD
+   ========================================================= */
+
+@media (max-width: 768px) {
+/* */
+
+
+  /* ---------- Main About Section ---------- */
+
+  .about-section {
+    flex-direction: column;
+    padding: 55px 6%;
+    gap: 45px;
+    text-align: center;
+  }
+
+  .about-image {
+    width: min(100%, 520px);
+    height: 480px;
+    margin: 0 auto;
+  }
+
+  .about-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-label {
+    margin-bottom: 20px;
+  }
+
+  .about-content h1 {
+    font-size: clamp(42px, 8vw, 60px);
+  }
+
+  .about-content h3 {
+    font-size: 20px;
+    max-width: 600px;
+  }
+
+  .title-line {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-description {
+    max-width: 620px;
+    font-size: 15px;
+  }
+
+  .features {
+    width: 100%;
+    max-width: 620px;
+    gap: 15px;
+  }
+
+
+  /* ---------- Second Section ---------- */
+
+  .about-feature-section {
+    padding: 65px 6%;
+  }
+
+  .about-container {
+    flex-direction: column-reverse;
+    width: 100%;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .about-content-box {
+    width: 100%;
+    align-items: center;
+  }
+
+  .about-content-box h2 {
+    font-size: clamp(30px, 5vw, 38px);
+  }
+
+  .about-content-box .about-description {
+    max-width: 600px;
+  }
+
+  .about-image-box {
+    width: min(100%, 520px);
+    height: 430px;
+  }
+
+
+  /* ---------- Footer ---------- */
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 30px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 550px) {
+
+  /* ---------- Header ---------- */
+
+  .header-nav {
+    padding: 8px 12px 15px;
+    gap: 12px;
+  }
+
+  .nav-logo img {
+    height: 50px;
+  }
+
+  .cart-btn {
+    padding: 8px 15px;
+    font-size: 13px;
+  }
+
+  .cart-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .nav-links {
+    gap: 18px 25px;
+    padding: 12px 15px;
+    border-radius: 22px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+
+  /* ---------- Main About Section ---------- */
+
+  .about-section {
+    padding: 45px 20px;
+    gap: 35px;
+  }
+
+  .about-image {
+    width: 100%;
+    height: 390px;
+    border-width: 4px;
+    border-radius: 45% 45% 18px 18px;
+  }
+
+  .section-label {
+    padding: 10px 18px;
+    font-size: 13px;
+    gap: 7px;
+  }
+
+  .coffee-icon {
+    font-size: 17px;
+  }
+
+  .about-content h1 {
+    font-size: clamp(38px, 12vw, 52px);
+    margin-bottom: 12px;
+  }
+
+  .about-content h3 {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .title-line {
+    width: 80px;
+    margin-bottom: 20px;
+  }
+
+  .about-description {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+
+
+  /* ---------- Feature Cards ---------- */
+
+  .features {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .feature-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .feature-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 9px;
+  }
+
+  .feature-card h4 {
+    font-size: 14px;
+  }
+
+
+  /* ---------- Second About Section ---------- */
+
+  .about-feature-section {
+    padding: 50px 20px;
+  }
+
+  .about-container {
+    gap: 32px;
+  }
+
+  .about-content-box h2 {
+    font-size: 29px;
+    line-height: 1.25;
+  }
+
+  .about-content-box .about-description {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .explore-btn {
+    padding: 12px 22px;
+    font-size: 12px;
+  }
+
+  .about-image-box {
+    width: 100%;
+    height: 380px;
+    border-width: 4px;
+    border-radius: 45% 45% 18px 18px;
+  }
+
+
+  /* ---------- Footer ---------- */
+
+  .footer-section {
+    padding: 45px 20px 20px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .footer-col {
+    width: 100%;
+  }
+
+  .footer-col h3 {
+    font-size: 24px;
+  }
+
+  .footer-col h4 {
+    margin-bottom: 14px;
+  }
+
+  .footer-col p {
+    font-size: 13px;
+  }
+
+  .social-icons {
+    margin-top: 15px;
+  }
+
+  .footer-bottom {
+    padding-top: 20px;
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+
+
+    /* HEADER */
+
+@media (max-width: 400px) {
+    /* 1. Header ko zabardasti aik line mein rakhna aur flex-wrap rokna */
+    .header-nav {
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 15px 6px !important;
+        gap: 3px !important;
+        width: 100% !important;
+    }
+
+    /* 2. Logo image screen ke sath khud-ba-khud choti ho gi (Never hide) */
+    .nav-logo {
+        flex: 0 1 auto !important;
+        min-width: 28px !important;
+    }
+
+    .nav-logo img {
+        height: clamp(26px, 8vw, 34px) !important; /* Screen choti hone par height khud kam hogi */
+        width: auto !important;
+        margin: 0 !important;
+    }
+
+    /* 3. Nav Links fluid ban gaye hain - screen ke hisaاب se adjust honge */
+    .nav-links {
+     display: flex !important;
+        flex-direction: row !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        justify-content: space-around !important;
+        gap: clamp(2px, 2vw, 6px) !important;
+        padding: 4px 8px !important;
+        border-radius: 20px !important;
+
+        /* Yeh raha aapka glassmorphism effect jo choti screen par bhi chalega */
+        background: rgba(255, 255, 255, 0.25) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.2) !important;
+    
+    }
+
+    .nav-links li {
+        min-width: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .nav-links a {
+        font-size: clamp(8px, 2.8vw, 10px) !important; /* Font size screen ke sath fluidly chota hoga */
+        white-space: nowrap !important;
+    }
+
+    /* 4. Cart Button kabhi hide nahi hoga, khud ko screen ke mutabiq shrink kar lega */
+    .cart-btn {
+        /* flex: 0 0 auto !important; */
+        padding: 4px 6px !important;
+        font-size: clamp(8px, 2.8vw, 10px) !important;
+        margin-right: 0 !important;
+        gap: 2px !important;
+        border-width: 1px !important;
+        border: 2px solid #4A2E2B !important;
+        white-space: nowrap !important;
+    }
+
+    .cart-icon {
+        width: clamp(10px, 3vw, 13px) !important;
+        height: clamp(10px, 3vw, 13px) !important;
+    }
+
+  
+}
+  .about-section {
+    padding: 38px 16px;
+  }
+
+  .about-image {
+    height: 330px;
+  }
+
+  .section-label {
+    font-size: 12px;
+    padding: 9px 15px;
+  }
+
+  .about-content h1 {
+    font-size: 38px;
+  }
+
+  .about-content h3 {
+    font-size: 17px;
+  }
+
+  .about-description {
+    font-size: 13px;
+  }
+
+  .feature-card {
+    padding: 15px;
+  }
+
+
+  .about-feature-section {
+    padding: 42px 16px;
+  }
+
+  .about-content-box h2 {
+    font-size: 26px;
+  }
+
+  .about-content-box .about-description {
+    font-size: 13px;
+  }
+
+  .about-image-box {
+    height: 330px;
+  }
+
+  .explore-btn {
+    padding: 11px 18px;
+    font-size: 11px;
+  }
+
+
+  .footer-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+
+
+
+
+/* =========================================================
+   TOUCH DEVICES
+   Keep desktop hover effects, but avoid awkward
+   hover behavior on phones/tablets.
+   ========================================================= */
+
+@media (hover: none) and (pointer: coarse) {
+/* 
+  .about-image:hover img,
+  .about-image-box:hover img {
+    transform: none;
+  } */
+/* 
+  .feature-card:hover {
+    transform: none;
+  } */
+
+  .explore-btn:hover {
+    background-color: #b83232;
+  }
+
+  .explore-btn:hover .arrow {
+    transform: none;
+  }
+
+  .cart-btn:hover::before {
+    transform: scaleY(0);
+  }
+
+  .cart-btn:hover {
+    color: #4A2E2B;
+  }
+
+  .cart-btn:hover .cart-icon {
+    transform: none;
+  }
+}

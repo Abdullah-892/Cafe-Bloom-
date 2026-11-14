@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - Coffee Shop Website</title>
+    <link rel="stylesheet" href="home.css" /> <!-- Ya apni custom contact.css -->
+    <link rel="stylesheet" href="contact.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Lobster&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    
+    <!-- Header Navbar -->
+    <header>
+      <div class="header-nav">
+        <div class="nav-logo">
+          <img src="logo.png" alt="Logo" />
+        </div>
+        <ul class="nav-links">
+          <li><a href="home.html" class="hover-line">Home</a></li>
+          <li><a href="menu.html" class="hover-line">Menu</a></li>
+          <li><a href="about.html" class="hover-line">About</a></li>
+          <li><a href="contact.html" class="hover-line">Contact</a></li>
+        </ul>
+        <button class="cart-btn" id="openCartBtn">Cart
+          <span id="cartCount"></span>
+          <svg class="cart-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <div class="contact-header">
+        <h1>Get in Touch</h1>
+        <p>We’d love to hear from you. Drop us a message or visit our café!</p>
+      </div>
+
+      <div class="contact-container">
+        <!-- Left Info Box -->
+        <div class="contact-info">
+          <h3>Visit Our Café</h3>
+          <p>📍 Main Commercial Area, Gulberg III, Lahore</p>
+          <p>📞 +92 300 1234567</p>
+          <p>✉️ hello@cafebloom.com</p>
+          
+          <div class="hours-box">
+            <h4>Opening Hours</h4>
+            <p>Monday – Sunday: 8:00 AM – 11:00 PM</p>
+          </div>
+        </div>
+
+        <!-- Right Form Box -->
+        <div class="contact-form-box">
+          <form id="contactForm">
+            <div class="input-group">
+              <input type="text" placeholder="Your Name" required />
+            </div>
+            <div class="input-group">
+              <input type="email" placeholder="Your Email Address" required />
+            </div>
+            <div class="input-group">
+              <textarea rows="5" placeholder="Your Message..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  <!-- Footer Section -->
+<footer class="footer-section">
+  <div class="footer-container">
+    
+    <!-- Column 1: Brand / Bio -->
+    <div class="footer-col brand-col">
+      <h3>Café Bloom</h3>
+      <p>A warm, unhurried space built for good coffee, honest conversation, and the kind of quiet that's hard to find anywhere else in the city.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook">🌐</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+      </div>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Opening Hours -->
+    <div class="footer-col">
+      <h4>Opening Hours</h4>
+      <p>Monday – Sunday</p>
+      <p class="highlight-time">8:00 AM – 11:00 PM</p>
+    </div>
+
+    <!-- Column 4: Contact Info -->
+    <div class="footer-col">
+      <h4>Get in Touch</h4>
+      <p>📍 Gulberg III, Lahore, Pakistan</p>
+      <p>📞 +92 300 1234567</p>
+      <p>✉️ hello@cafebloom.com</p>
+    </div>
+
+  </div>
+
+  <!-- Footer Bottom Bar -->
+  <div class="footer-bottom">
+    <p>&copy; 2026 Café Bloom. All rights reserved.</p>
+  </div>
+</footer>
+  </body>
+</html>
